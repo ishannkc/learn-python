@@ -1,28 +1,33 @@
-# Challenge: Create the output display for the PayUp app.
+# Challenge: Gather Input from Users
 
-# 1. Check out the example output in `example_output.md`
-# 2. Define a variable for each item: event name, cost, service charge,
-#    group size, grand total, and total per person. Use made-up values for now —
-#    we'll do the math later!
-# 3. Build the display line by line using print() and f-strings. 
-#    Remember: an empty print() creates a blank line.
-# 4. Run it and make sure it matches the example.
+# We need four things from the user:
 
+# - The name of the event or occasion
+# - The cost
+# - The tip or service charge
+# - How many people are splitting the bill
 
-event_name = 'Daju Khaja'
-cost = 300
-service_charge = 10
-group_size = 10
-grand_total = 310
-total_per_person = 120
+# 1. Replace the hardcoded values for event, cost, service_charge, and group_size with input() prompts.
+# 2. Keep grand_total and total_per_person hardcoded for now. They won't be entered by the user.
+# 3. Run the program and make sure your prompts are clear and the display looks right.
 
-print('Welcome to PayUp!')
+# input("Service charge? ") 
+# input("Was there a tip or a service charge? Enter a whole number (e.g. 20 for 20%: ")
+
+event = input("What is the event name?: ")
+cost = input("What was the cost?: ")
+service_charge = input('Service charge?: ')
+group_size = input("How many people are splitting the bill?: ")
+grand_total = 330
+total_per_person = 110
+
+print("Welcome to PayUp!")
+print() 
+print(f"Here's the breakdown for {event}:")
 print()
-print(f"Here's the breakdown for dinner at {event_name}:")
+print(f"Cost: ${cost}")
+print(f"Service charges: ${service_charge}")
+print(f"Group size: {group_size}")
+print(f"Grand total: ${grand_total}")
 print()
-print(f'Cost: ${cost}')
-print(f'Service Charge: ${service_charge}')
-print(f'Group Size: ${group_size}')
-print(f'Grand Total: ${grand_total}')
-print()
-print(f'Each person must Payup: ${total_per_person}')
+print(f"Each person must PayUp: ${total_per_person}")
