@@ -21,7 +21,7 @@ random.shuffle(lunch_spots)
 
 players = ["Mara", "Devon", "Priya", "Leo"]
 
-random.shuffle(players)
+random.shuffle(players) #shuffle() shuffles the list and updates to original variable unlike others
 print(players)
 
 print(f'{random.choice(players)} deals first')

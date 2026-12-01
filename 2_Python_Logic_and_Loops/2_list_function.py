@@ -15,7 +15,7 @@ print(sorted(second_word))
 # 2. "below" and "elbow"
 # 3. "night" and "tight"
 
-first_word1 = list('earth')
+first_word1 = list('earth') #list() function converts earth to 'e' , 'a', 'r', 't', 'h' (each seaprate letters)
 second_word1 = list('heart')
 
 print(sorted(first_word1))
