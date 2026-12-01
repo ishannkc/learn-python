@@ -29,10 +29,10 @@ while round_num <= ROUNDS:
   
   word, hint = random.choice(word_bank)
 
-  while word in used:
+  while (word,hint) in used:
     word, hint = random.choice(word_bank)
 
-  used.append(word)
+  used.append((word,hint))
 
   letters = list(word)
   random.shuffle(letters)
