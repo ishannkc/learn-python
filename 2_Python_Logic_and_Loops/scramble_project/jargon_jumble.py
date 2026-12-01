@@ -1,16 +1,10 @@
-# Challenge: Let the Player Ask for a Hint
-# The word_bank below pairs each word with a hint. Wire up a 'hint' option
-# so a stuck player can reveal the clue and then keep guessing.
+# Challenge: Add a Game Loop
+# Right now the game ends after a single word. Add the ability to play multiple rounds and quit out of the game at any point.
 
-# 1. Pick a random pair from word_bank and unpack it into word and hint.
-# 2. Update the guess prompt so the player knows 'hint' is now an option.
-# 3. If the player types 'hint', show them the hint, then ask them to guess again.
-#    * Hint: this will require adding a second input prompt!
-#    * Hint: keep the 'hint' check in its own separate if, above the
-#      skip/correct/wrong block. Skip, correct, and wrong all end the turn,
-#      but a hint doesn't. Keeping it separate lets the game show the hint
-#      and then still check the guess the player types next.
-# 4. Optional: add a couple of your own word/hint pairs to the bank.
+# 1. Wrap the game code in a loop that runs for 5 rounds. 
+# 2. Display the round number at the beginning of each round. 
+# 3. Give the player a way to quit early by typing 'quit'.
+#    * Hint: you'll want to break out of the loop when they do.
 
 import random
 
@@ -27,24 +21,34 @@ word_bank = [
     ("prototype", "It's just an early ____, so please ignore that clicking anywhere crashes it."),
 ]
 
-word, hint = random.choice(word_bank)
+round = 1
 
-letters = list(word)
-random.shuffle(letters)
-scrambled_word = "".join(letters).upper()
+while round <= 5:
+  print(f"Round: {round}")
+  
+  word, hint = random.choice(word_bank)
 
-print(f"Scrambled: {scrambled_word}")
+  letters = list(word)
+  random.shuffle(letters)
+  scrambled_word = "".join(letters).upper()
 
-guess = input("Guess the word (or type 'skip' to skip or 'hint' for a hint): ").strip().lower()
+  print(f"Scrambled: {scrambled_word}")
 
+  guess = input("Guess the word (or type 'hint' / 'skip' / 'quit'): ").strip().lower()
 
-if guess == 'hint':
-  print(f'{hint}')
-  guess= input("Enter your guess now: ")
+  if guess == 'quit':
+    break
 
-if guess == "skip":
-  print(f"Skipped! The word was '{word}'.")
-elif guess == word:
-  print("✅  Correct!")
-else:
-  print(f"❌ Sorry, the word was '{word}'.")
+  if guess == "hint":
+    print()
+    print(f"Hint: {hint}")
+    print()
+    guess = input("Your guess (or 'skip'): ").strip().lower()
+
+  if guess == "skip":
+    print(f"Skipped! The word was '{word}'.")
+  elif guess == word:
+    print("✅  Correct!")
+  else:
+    print(f"❌ Sorry, the word was '{word}'.")
+  round += 1
