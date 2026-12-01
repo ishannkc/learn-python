@@ -1,35 +1,50 @@
-# Challenge: Check if the Guess Is Correct
-# Add interactivity so a player
-# can either a) skip the word and get the correct answer or b) guess the word and find out if they're correct.
+# Challenge: Let the Player Ask for a Hint
+# The word_bank below pairs each word with a hint. Wire up a 'hint' option
+# so a stuck player can reveal the clue and then keep guessing.
 
-# 1. Prompt the player for input and give them two options: type a guess or type 'skip' to skip the word. 
-# 2. Use string methods to clean the player's guess and improve the display: 
-#    - We want to be as forgiving as we can with the player's guess. Clean the player's guess so that capitalization and white space don't matter when comparing to the correct answer.  
-#    - Display the scrambled word in all caps so it stands out on screen.
-# 3. Use if/elif/else to handle three cases:
-#    - Player types "skip": Skipped! The word was 'apple'.
-#    - Player's guess is correct: ✅ Correct!
-#    - Player's guess is incorrect: ❌ Sorry, the word was 'apple'.
+# 1. Pick a random pair from word_bank and unpack it into word and hint.
+# 2. Update the guess prompt so the player knows 'hint' is now an option.
+# 3. If the player types 'hint', show them the hint, then ask them to guess again.
+#    * Hint: this will require adding a second input prompt!
+#    * Hint: keep the 'hint' check in its own separate if, above the
+#      skip/correct/wrong block. Skip, correct, and wrong all end the turn,
+#      but a hint doesn't. Keeping it separate lets the game show the hint
+#      and then still check the guess the player types next.
+# 4. Optional: add a couple of your own word/hint pairs to the bank.
 
 import random
 
-words = ["apple", "orange", "banana"]
+word_bank = [
+    ("standup", "Every morning, our fifteen-minute ____ meeting lasts until lunch."),
+    ("syntax", "One missing bracket, and Python hits me with a ____ error."),
+    ("debug", "I spent four hours trying to ____ my code. Turns out I was missing comma."),
+    ("deploy", "It's Friday at 5pm, definitely the best time to ____ new code."),
+    ("bandwidth", "Sorry boss, I can't take on more work. I just don't have the ____."),
+    ("meeting", "That ninety-minute ____ could have been an email."),
+    ("deadline", "Of course we'll hit the ____, no problem! Well, within a couple of days. Maybe a week."),
+    ("backup", "We finally made a ____ of everything, the day after the laptop died."),
+    ("server", "I'm getting a 500 error, which means the ____ is down again."),
+    ("prototype", "It's just an early ____, so please ignore that clicking anywhere crashes it."),
+]
 
-word = random.choice(words)
-# print(word)
+word, hint = random.choice(word_bank)
 
 letters = list(word)
 random.shuffle(letters)
-scrambled_word = "".join(letters)
+scrambled_word = "".join(letters).upper()
 
-print(f"Scrambled: {scrambled_word.upper()}")
+print(f"Scrambled: {scrambled_word}")
 
-player_input = input("Write your guess or type 'skip' to skip the word: ")
-cleaned_input = player_input.strip().lower()
+guess = input("Guess the word (or type 'skip' to skip or 'hint' for a hint): ").strip().lower()
 
-if(cleaned_input == 'skip'):
-    print(f"Skipped! The word was {word}")
-elif(cleaned_input == word):
-    print("✅ Correct!")
+
+if guess == 'hint':
+  print(f'{hint}')
+  guess= input("Enter your guess now: ")
+
+if guess == "skip":
+  print(f"Skipped! The word was '{word}'.")
+elif guess == word:
+  print("✅  Correct!")
 else:
-    print(f"❌ Sorry, the word was {word}")
+  print(f"❌ Sorry, the word was '{word}'.")
