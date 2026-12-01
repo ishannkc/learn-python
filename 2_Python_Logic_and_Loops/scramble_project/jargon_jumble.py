@@ -1,9 +1,13 @@
-# Challenge: Avoid Repeating Words
-# Ensure that a word shows up no more than once per game. 
-# 1. Outside the game loop, make an empty list called `used` to track already used (word, hint) pairs.
-# 2. Inside the game loop, write another loop that checks if the picked (word, hint) pair is already in `used`, and keeps re-picking until it finds an unused pair.  
-# 3. Once a fresh pair is found, append it to `used` so it won't come up again.
-# 4. Test your game to make sure it plays five unique words. 
+# Challenge: Track the Score
+# Tell the player their score and how they did!
+# 1. Before the loop, set up a `score` variable to count correct guesses. Initalize to 0.
+# 2. Each time the player guesses correctly, increment the score by one.
+# 3. Once the game ends, show a final score out of the total rounds. Example: "Final score: 3/5"
+# 4. Use an if/elif/else chain to give fun feedback based on their score. Here's an example output, but feel free to write your own:
+#    A score of 5: "Flawless! All tests passing, zero bugs."
+#    A score of 4: "Near perfect, only one failing test!"
+#    A score of 3: "Good effort! The code runs, and that's what counts."
+#    A score under 3: "Have you tried turning it off and on again?"
 
 import random
 
@@ -20,19 +24,26 @@ word_bank = [
     ("prototype", "It's just an early ____, so please ignore that clicking anywhere crashes it."),
 ]
 
+print("~" * 40)
+print()
+print("   Welcome to Jargon Jumble!")
+print("   A Tech-Themed Word Scramble Game")
+print()
+print("~" * 40)
+
 ROUNDS = 5
 round_num = 1
-
 used = []
+score = 0
 
 while round_num <= ROUNDS:
   
   word, hint = random.choice(word_bank)
 
-  while (word,hint) in used:
+  while (word, hint) in used:
     word, hint = random.choice(word_bank)
 
-  used.append((word,hint))
+  used.append((word, hint))
 
   letters = list(word)
   random.shuffle(letters)
@@ -59,7 +70,19 @@ while round_num <= ROUNDS:
     print(f"Skipped! The word was '{word}'.")
   elif guess == word:
     print("✅  Correct!")
+    score +=1
   else:
     print(f"❌ Sorry, the word was '{word}'.")
 
   round_num += 1
+
+print(f'Final Score: {score}/{ROUNDS}')
+
+if(score == 5):
+  print("Flawless! All tests passing, zero bugs.")
+elif(score == 4):
+  print("Near perfect, only one failing test!")
+elif(score == 3):
+  print("Good effort! The code runs, and that's what counts.")
+else:
+  print("Have you tried turning it off and on again?")
