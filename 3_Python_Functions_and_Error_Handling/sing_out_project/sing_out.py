@@ -1,22 +1,25 @@
 queue = [("Annie", "Dancing Queen"), ("Allen", "Country Roads")]
 
-# - show the queue 
-# - respond to commands: 
-#   - add a singer
-#   - remove a singer
-
 def show_queue(queue):
   """Print everyone currently in the queue"""
-  print("[the queue goes here]")
+  print()
+  print("Current queue:")
+  print()
+  for singer in queue:
+    name, song = singer
+    print(f"{name} - {song}")
+  print()
+  print("Options:  add / remove / quit")
 
 # Function stubs go here
 def add_singer(queue):
-   """Add singer and their songs"""
-   print("[add a singer]")
+  """Ask for the singer and add them to the queue"""
+  print("[add a singer]")
 
-def remove_singer(queue):
-   """Remove singer from the queue"""
-   print('[remove a singer]')
+
+def remove_singer(queue): 
+  """Remove singer fron the queue"""
+  print("[remove a singer]")
 
 def run_app(queue):
     print("=" * 44)
@@ -27,23 +30,17 @@ def run_app(queue):
 
     while is_running: 
       show_queue(queue)
-      print()
-      print("Options:  add / remove / quit")
       command = input("> ")
 
       if command == "quit": 
         is_running = False
-        print("Goodnight!")
-
-      elif command == 'add':
-         add_singer(queue)
-
-      elif command == 'remove':
-         remove_singer(queue)
-
-      else:
-         print(f"Sorry, I don't know the command '{command}'")
-
+        print("The queue is closed. Good night!")
       # your commands go here 
+      elif command == "add": 
+        add_singer(queue)
+      elif command == "remove":
+        remove_singer(queue)
+      else: 
+        print(f"Sorry, I don't know the command '{command}'")
 
 run_app(queue)
