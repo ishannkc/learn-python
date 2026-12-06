@@ -2,14 +2,20 @@ queue = [("Annie", "Dancing Queen"), ("Allen", "Country Roads")]
 
 def show_queue(queue):
   """Print everyone currently in the queue"""
-  print()
-  print("Current queue:")
-  print()
-  for i, singer in enumerate(queue):
-    name, song = singer
-    print(f"{i + 1}. {name} - {song}")
-  print()
-  print("Options:  add / next / top / remove / quit")
+  # When the queue is empty, the user sees the "Current Queue:" header with nothing under it. 
+  # Fix with an if/else: if the queue is empty, print a message, else redraw the queue. 
+  if(len(queue) == 0):
+    print("The queue is currently empty")
+    print("Options:  add / next / top / remove / quit")
+  else:
+    print()
+    print("Current queue:")
+    print()
+    for i, singer in enumerate(queue):
+      name, song = singer
+      print(f"{i + 1}. {name} - {song}")
+    print()
+    print("Options:  add / next / top / remove / quit")
 
 def prompt_for_singer():
   """Ask for a name and a song, and return them cleaned up."""
@@ -19,25 +25,50 @@ def prompt_for_singer():
 
 def add_singer(queue):
   """Ask for the singer and add them to the queue"""
+  # Write one guard clause that stops the function and prints a warning if the host enters a blank
+  #  name OR song. 
   name, song = prompt_for_singer()
+  if name == ' ' or song == ' ':
+    print("Oops! I need a name and a song to add someone to the queue.")
+    return
   queue.append((name, song))
   print()
   print(f"Added {name} to the queue.")
 
 def next_singer(queue):
+  if len(queue) == 0:
+    print("Oops! There's no one left to call up!")
+    return
+
   name, song = queue.pop(0)
   print()
   print(f"NOW UP: {name} - {song}")
 
-# add move_to_top 
 def move_to_top(queue):
-  pos_to_move = int(input("Who do you want to move to the top? Enter a number: "))
-  singer = queue.pop(pos_to_move - 1)
-  queue.insert(0 , singer)
-  print(f"Moved {singer[0]} to the top of the queue!")
+  # Write two guard clauses. 
+  # 1. You need at least two singers to reorder the queue, so warn and
+  # stop if there are fewer. 
+  if(len(queue) < 2):
+    print("You need at least two singers in the queue to move someone to the top.")
+    return
+  position = int(input("Who do you want to move to the top? Enter a number: "))
+  # 2. Entering an invalid position crashes the app. Make sure
+  # the position the user enters isn't out of range: it can't be less than 1 or greater than the length of the list.
+  if position < 1 or position > len(queue):
+    print(f"There's no singer at position {position}")
+    return
+  print()
+  singer = queue.pop(position - 1)
+  queue.insert(0, singer)
+  name, song = singer
+  print(f"Moved {name} to the top of the queue!")
 
 def remove_singer(queue): 
   """Remove singer fron the queue"""
+  # This function runs normally even if the queue is empty and there's no one to remove. Write a guard clause that warns the user and stops the function if the queue is empty.
+  if(len(queue) == 0):
+    print("Oops! There's no one left to remove!")
+    return
   name = input("Who do you want to remove? ").strip().title()
   print()
   for singer in queue:
@@ -66,10 +97,10 @@ def run_app(queue):
         add_singer(queue)
       elif command == "next":
         next_singer(queue)
-      elif command == "remove":
-        remove_singer(queue)
       elif command == "top":
         move_to_top(queue)
+      elif command == "remove":
+        remove_singer(queue)
       else: 
         print(f"Sorry, I don't know the command '{command}'")
 

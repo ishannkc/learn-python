@@ -1,33 +1,42 @@
-## Challenge: Move a Singer to the Top of the Queue
-
-Moving a singer to the top is two steps:
- 1) take them out of their current position, and
- 2) insert them at the beginning of the queue.
-
-1. Write move_to_top(queue):
-   - Ask the host which position they want to move, and convert their answer to a number
-   - Take that singer out of the queue with .pop(). Watch for an off-by-one error: the queue starts at 1 for the host, but Python starts counting at 0, so position 1 is
-     index 0. Pass the host's number minus one as the argument to .pop()
-   - Put the singer back at the front of the queue with .insert()
-   - Print a message announcing who moved to the top
-
-2. Call move_to_top in the app loop so the host can run the command, and add "top" to the Options menu.
-
-Here's what your output should look like:
-
-Current Queue:
-
-1. Annie - Dancing Queen
-2. Allen - Country Roads
+# Condition: the queue is empty:
+```
+The queue is currently empty.
 
 Options: add / next / top / remove / quit
+```
+
+# Condition: attempt to move a singer to the top of the queue when there are fewer than two singers:
+```
 > top
 
-Who do you want to move to the top? Enter a number: 2
+You need at least two singers in the queue to move someone to the top.
+```
 
-Moved Allen to the top of the queue!
+# Condition: Trying to move a singer to the top of the queue with a position that doesn't exist:
 
-Current Queue:
+> top
 
-1. Allen - Country Roads
-2. Annie - Dancing Queen
+Who do you want to move to the top? Enter a number: 5
+
+There's no singer at position 5.
+
+# Condition: enter a blank name or song:
+
+```
+> add
+
+Name:
+Song:
+
+Oops! I need a name and a song to add someone to the queue.
+```
+
+# Condition: remove singer on an empty queue.
+> remove
+
+Oops! There's no one left to remove!
+
+The queue is currently empty.
+
+Options: add / next / top / remove / quit
+```
