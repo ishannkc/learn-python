@@ -11,10 +11,19 @@ def show_queue(queue):
   print()
   print("Options:  add / remove / quit")
 
+# prompt for singer 
+def prompt_for_singer():
+  name = input("Name: ")
+  song = input('Song: ')
+
+  return name.strip().title(), song.strip().title()
+
 # Function stubs go here
 def add_singer(queue):
   """Ask for the singer and add them to the queue"""
-  print("[add a singer]")
+  name, song = prompt_for_singer()
+  queue.append((name, song))
+  print(f'{name} - {song} added to the queue')
 
 
 def remove_singer(queue): 

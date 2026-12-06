@@ -1,15 +1,19 @@
-Challenge: Display the Queue
-Replace show_queue()'s placeholder code with working code: 
-1. Add a header that says "Current Queue:". Give it some visual space by adding a blank
-   line above and below.
-2. Loop over the queue and print each singer's name and song. 
-3. Move the options menu into show_queue(), since we want to keep display items together and show the options menu each time we show the queue. 
+Challenge: Add a Singer
+Adding a singer is two separate tasks: 1) prompt the host for a name and a song, and
+2) append that singer to the queue. Write a function for each:
 
-Example output:
+1. Write prompt_for_singer():
+   - Ask the host for a name and a song
+   - The function should return the name and the song, title cased and stripped of any extra spaces
+   - A function can return two values at once if you separate them with a comma:
+     `return name, song`. You unpack them the same way you would a tuple. 
 
-============================================
-Welcome to Sing Out: A Karaoke Queue Manager
-============================================
+2. Fill in the add_singer() function:
+   - Call prompt_for_singer(), unpack what comes back, and save to variables
+   - Add the singer and their song to the end of the queue
+   - Print a message confirming the singer was added
+
+Example output: 
 
 Current Queue:
 
@@ -17,4 +21,15 @@ Annie - Dancing Queen
 Allen - Country Roads
 
 Options: add / remove / quit
->
+> add
+
+Name:    mike reed
+Song: LET IT BE
+
+Added Mike Reed to the queue.
+
+Current Queue:
+
+Annie - Dancing Queen
+Allen - Country Roads
+Mike Reed - Let It Be
