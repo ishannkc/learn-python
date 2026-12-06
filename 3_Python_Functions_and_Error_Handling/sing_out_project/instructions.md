@@ -1,42 +1,15 @@
-# Condition: the queue is empty:
-```
-The queue is currently empty.
+Challenge: Validate User Input
 
-Options: add / next / top / remove / quit
-```
+When trying to move a singer to the top of the queue, the app will crash if the user enters input that can't be converted to an integer. Use try/except to handle the error.
 
-# Condition: attempt to move a singer to the top of the queue when there are fewer than two singers:
-```
-> top
-
-You need at least two singers in the queue to move someone to the top.
-```
-
-# Condition: Trying to move a singer to the top of the queue with a position that doesn't exist:
+Expected output:
 
 > top
+Who do you want to move to the top? Enter a number: two
 
-Who do you want to move to the top? Enter a number: 5
+Please enter a number.
 
-There's no singer at position 5.
+> top
+Who do you want to move to the top? Enter a number: 2
 
-# Condition: enter a blank name or song:
-
-```
-> add
-
-Name:
-Song:
-
-Oops! I need a name and a song to add someone to the queue.
-```
-
-# Condition: remove singer on an empty queue.
-> remove
-
-Oops! There's no one left to remove!
-
-The queue is currently empty.
-
-Options: add / next / top / remove / quit
-```
+Moved Allen to the top of the queue!
