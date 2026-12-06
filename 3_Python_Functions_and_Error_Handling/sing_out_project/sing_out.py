@@ -1,19 +1,5 @@
 queue = [("Annie", "Dancing Queen"), ("Allen", "Country Roads")]
 
-# Challenge: 
-# 1. Update show_queue() so the list is always numbered.
-# 2. Print each singer with their number, starting at 1 (hint: you can do math inside of an f string).
-# 3. Try adding and removing several singers from the list to make sure the numbering stays consistent. 
-
-# Example output:
-#
-# Current Queue:
-#
-# 1. Annie - Dancing Queen
-# 2. Allen - Country Roads
-#
-# Options: add / remove / quit
-
 def show_queue(queue):
   """Print everyone currently in the queue"""
   print()
@@ -21,9 +7,9 @@ def show_queue(queue):
   print()
   for i, singer in enumerate(queue):
     name, song = singer
-    print(f"{i+1}. {name} - {song}")
+    print(f"{i + 1}. {name} - {song}")
   print()
-  print("Options:  add / remove / quit")
+  print("Options:  add / next / remove / quit")
 
 def prompt_for_singer():
   """Ask for a name and a song, and return them cleaned up."""
@@ -37,6 +23,12 @@ def add_singer(queue):
   queue.append((name, song))
   print()
   print(f"Added {name} to the queue.")
+
+# add next singer 
+def next_singer(queue):
+  singer = queue.pop(0)
+  name, song = singer
+  print(f"NOW UP: {name} - {song}")
 
 def remove_singer(queue): 
   """Remove singer fron the queue"""
@@ -68,6 +60,8 @@ def run_app(queue):
         add_singer(queue)
       elif command == "remove":
         remove_singer(queue)
+      elif command == "next":
+        next_singer(queue)
       else: 
         print(f"Sorry, I don't know the command '{command}'")
 

@@ -1,21 +1,22 @@
-Challenge: Remove a Singer
-Find the singer in the queue and remove them. 
+Challenge: Call the Next Singer
 
-In the `remove_singer()` function: 
-1. Prompt the host for who to remove. Clean the input: title-cased, no extra spaces. 
-2. Loop through the queue looking for a matching singer name. Each singer is a (name, song) tuple, so compare against the name inside the tuple rather than the tuple itself. Check hints.md
-   if you need help!
-3. If you find a match, remove the whole tuple with .remove(), print a confirmation and return.
-4. If the loop finishes without a match, print a message telling the host no match was found. 
+1. Write next_singer(queue). Take the singer off the front of the queue with .pop(),
+   and save the return value. 
+2. pop() returns the whole tuple, not just the name. Unpack that singer into a name and a song, and announce that they're next.
+3. Add "next" to the options menu and make sure next_singer() is called when a user types "next".
 
 Example output:
 
-> remove
-Who do you want to remove? allen
+Current Queue:
 
-Removed Allen from the queue.
+1. Annie - Dancing Queen
+2. Allen - Country Roads
 
-> remove
-Who do you want to remove? sarah
+Options: add / next / remove / quit
+> next
 
-There's no one named Sarah in the queue.
+NOW UP: Annie — Dancing Queen
+
+Current Queue:
+
+1. Allen - Country Roads
