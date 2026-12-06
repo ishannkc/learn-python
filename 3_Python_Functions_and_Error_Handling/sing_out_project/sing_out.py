@@ -9,7 +9,7 @@ def show_queue(queue):
     name, song = singer
     print(f"{i + 1}. {name} - {song}")
   print()
-  print("Options:  add / next / remove / quit")
+  print("Options:  add / next / top / remove / quit")
 
 def prompt_for_singer():
   """Ask for a name and a song, and return them cleaned up."""
@@ -24,11 +24,17 @@ def add_singer(queue):
   print()
   print(f"Added {name} to the queue.")
 
-# add next singer 
 def next_singer(queue):
-  singer = queue.pop(0)
-  name, song = singer
+  name, song = queue.pop(0)
+  print()
   print(f"NOW UP: {name} - {song}")
+
+# add move_to_top 
+def move_to_top(queue):
+  pos_to_move = int(input("Who do you want to move to the top? Enter a number: "))
+  singer = queue.pop(pos_to_move - 1)
+  queue.insert(0 , singer)
+  print(f"Moved {singer[0]} to the top of the queue!")
 
 def remove_singer(queue): 
   """Remove singer fron the queue"""
@@ -58,10 +64,12 @@ def run_app(queue):
         print("The queue is closed. Good night!")
       elif command == "add": 
         add_singer(queue)
-      elif command == "remove":
-        remove_singer(queue)
       elif command == "next":
         next_singer(queue)
+      elif command == "remove":
+        remove_singer(queue)
+      elif command == "top":
+        move_to_top(queue)
       else: 
         print(f"Sorry, I don't know the command '{command}'")
 
