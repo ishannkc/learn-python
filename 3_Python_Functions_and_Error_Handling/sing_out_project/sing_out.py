@@ -11,24 +11,31 @@ def show_queue(queue):
   print()
   print("Options:  add / remove / quit")
 
-# prompt for singer 
 def prompt_for_singer():
-  name = input("Name: ")
-  song = input('Song: ')
+  """Ask for a name and a song, and return them cleaned up."""
+  name = input("Name: ").strip().title()
+  song = input("Song: ").strip().title()
+  return name, song
 
-  return name.strip().title(), song.strip().title()
-
-# Function stubs go here
 def add_singer(queue):
   """Ask for the singer and add them to the queue"""
   name, song = prompt_for_singer()
   queue.append((name, song))
-  print(f'{name} - {song} added to the queue')
-
+  print()
+  print(f"Added {name} to the queue.")
 
 def remove_singer(queue): 
   """Remove singer fron the queue"""
-  print("[remove a singer]")
+  name = input("What do you want to remove? ")
+  cleaned_name = name.strip().title()
+
+  for singer in queue:
+    if singer[0] == cleaned_name:
+      queue.remove(singer)
+      print(f'Removed {cleaned_name} from the queue.')
+      return
+  print(f"There's no one named {cleaned_name} in the queue.")
+
 
 def run_app(queue):
     print("=" * 44)
@@ -44,7 +51,6 @@ def run_app(queue):
       if command == "quit": 
         is_running = False
         print("The queue is closed. Good night!")
-      # your commands go here 
       elif command == "add": 
         add_singer(queue)
       elif command == "remove":
