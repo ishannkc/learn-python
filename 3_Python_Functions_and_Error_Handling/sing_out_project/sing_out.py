@@ -1,13 +1,27 @@
 queue = [("Annie", "Dancing Queen"), ("Allen", "Country Roads")]
 
+# Challenge: 
+# 1. Update show_queue() so the list is always numbered.
+# 2. Print each singer with their number, starting at 1 (hint: you can do math inside of an f string).
+# 3. Try adding and removing several singers from the list to make sure the numbering stays consistent. 
+
+# Example output:
+#
+# Current Queue:
+#
+# 1. Annie - Dancing Queen
+# 2. Allen - Country Roads
+#
+# Options: add / remove / quit
+
 def show_queue(queue):
   """Print everyone currently in the queue"""
   print()
   print("Current queue:")
   print()
-  for singer in queue:
+  for i, singer in enumerate(queue):
     name, song = singer
-    print(f"{name} - {song}")
+    print(f"{i+1}. {name} - {song}")
   print()
   print("Options:  add / remove / quit")
 
@@ -26,15 +40,14 @@ def add_singer(queue):
 
 def remove_singer(queue): 
   """Remove singer fron the queue"""
-  name = input("What do you want to remove? ")
-  cleaned_name = name.strip().title()
-
+  name = input("Who do you want to remove? ").strip().title()
+  print()
   for singer in queue:
-    if singer[0] == cleaned_name:
+    if singer[0] == name:
       queue.remove(singer)
-      print(f'Removed {cleaned_name} from the queue.')
-      return
-  print(f"There's no one named {cleaned_name} in the queue.")
+      print(f"Removed {name} from the queue.")
+      return 
+  print(f"There's no one named {name} in the queue.")
 
 
 def run_app(queue):
