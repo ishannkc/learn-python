@@ -1,26 +1,38 @@
-# Challenge: Create a Shared Module
-# - Create a new file `parkfinder.py` to hold shared functions. 
-# - Move `load_parks()`, `format_detail()`, and `show_results()` to `parkfinder.py`.
-# - Import load_parks() and show_results() from parkfinder into search.py and browse.py.
-# - Run both tools. search.py should work as normal and browse.py should print "No parks found" with no crashes.
+# Challenge: Browse by State
 
-# Syntax hint: `from <module> import <comma-separated list of function names>`
+# Write the filter_by_state() function so it:
+# - Returns a list of every park whose `states` list contains that state name
+# - Lowercases both state names before comparing them
+#
+# It's common to lowercase both terms before comparing to make a
+# search case-insensitive, so the user can type "utah", "Utah", and "UTAH" and still get results. 
+
+# You can't lowercase a whole list at once, so lowercase each state name as you
+# loop over it.
 
 # Expected output:
-# $ python search.py canyon
-# 3 park(s) found:
+# $ python browse.py utah
+# 5 park(s) found:
+# Arches - Utah ($30)
 # Bryce Canyon - Utah ($35)
 # Canyonlands - Utah ($30)
-# Grand Canyon - Arizona ($35)
-#
-# $ python browse.py utah
-# No parks found.
-
+# Capitol Reef - Utah ($20)
+# Zion - Utah ($35)
 
 import sys
 from parkfinder import load_parks, show_results
+
 def filter_by_state(parks, state):
-    pass
+    # make a new list to hold matches
+    # loop through each park
+        # for each park, if the park's state matches the passed in state, append to new list
+    # return the new list when finished looping
+    matches = []
+    for park in parks:
+        for park_state in park['states']:
+            if park_state.lower() == state.lower():
+                matches.append(park)
+    return matches
 
 if len(sys.argv) < 2:
     print("Usage: python browse.py <state>")
