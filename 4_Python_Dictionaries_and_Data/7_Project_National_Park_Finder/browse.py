@@ -1,16 +1,35 @@
-# Challenge: Browse by State
+import sys
+from parkfinder import load_parks, show_results
 
-# Write the filter_by_state() function so it:
-# - Returns a list of every park whose `states` list contains that state name
-# - Lowercases both state names before comparing them
-#
-# It's common to lowercase both terms before comparing to make a
-# search case-insensitive, so the user can type "utah", "Utah", and "UTAH" and still get results. 
+def filter_by_state(parks, state):
+    matches = []
+    for park in parks: 
+        for park_state in park["states"]: 
+            if park_state.lower() == state.lower(): 
+                matches.append(park)
+    return matches
 
-# You can't lowercase a whole list at once, so lowercase each state name as you
-# loop over it.
+# Challenge: Browse by Activity
 
-# Expected output:
+# 1. Write filter_by_activity(parks, activity) that return parks that match the passed in 
+#    activity. Browsing should be case-insensitive. Hint: activities are stored in lowercase, so only the passed in activity needs lowercasing (that means no nested loop necessary!)
+# 2. Update the usage message so users knows they can optionally browse by activity. Square brackets tell the user the activity is optional.
+# 3. Before calling show_results() at the bottom of the file, write an if
+#    statement that checks whether sys.argv has more than 2 items. If it
+#    does, that means the `activity` was passed in. If `activity` was passed in:
+#    - Save sys.argv's third argument to a variable named activity.
+#    - Call filter_by_activity() with matches from filer_by_state and activity, and save the
+#      result to matches
+
+# Expected output with a state and an activity:
+# $ python browse.py utah climbing
+# 4 park(s) found:
+# Arches - Utah ($30)
+# Canyonlands - Utah ($30)
+# Capitol Reef - Utah ($20)
+# Zion - Utah ($35)
+
+# Expected output with a state only:
 # $ python browse.py utah
 # 5 park(s) found:
 # Arches - Utah ($30)
@@ -19,27 +38,34 @@
 # Capitol Reef - Utah ($20)
 # Zion - Utah ($35)
 
-import sys
-from parkfinder import load_parks, show_results
+# Expected output with an activity no park in the state offers:
+# $ python browse.py utah snorkeling
+# No parks found.
 
-def filter_by_state(parks, state):
-    # make a new list to hold matches
-    # loop through each park
-        # for each park, if the park's state matches the passed in state, append to new list
-    # return the new list when finished looping
+# Expected output with no arguments:
+# $ python browse.py
+# Usage: python browse.py <state> [activity]
+
+# step 1: write filter_by_activity
+
+def filter_by_activity(parks,activity):
     matches = []
     for park in parks:
-        for park_state in park['states']:
-            if park_state.lower() == state.lower():
-                matches.append(park)
+        if activity.lower() in park['activities']:
+            matches.append(park)
     return matches
 
+
 if len(sys.argv) < 2:
-    print("Usage: python browse.py <state>")
+    print("Usage: python browse.py <state> [activity]") # step 2: add [activity]
     sys.exit()
 
 state = sys.argv[1]
 
 parks = load_parks()
 matches = filter_by_state(parks, state)
+# step 3: if sys.argv length is more than 2, filter by activity
+if len(sys.argv) > 2:
+    activity = sys.argv[2]
+    matches = filter_by_activity(matches,activity)
 show_results(matches, False)
