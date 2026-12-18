@@ -1,22 +1,49 @@
 # Hints
 
-## Make the detail Boolean
+## Check for matches
 
-`sys.argv` is a list, so `in` can check whether "detail" is one of the
-words the user typed. `in` gives back True or False, so you can save the
-result straight to a variable:
+An empty list counts as False in an `if`, so the code inside only runs when
+the list has something in it:
 
-    toppings = ["cheese", "mushrooms", "olives"]
-    has_olives = "olives" in toppings
-    print(has_olives)  # True
+    volunteers = []
 
-## Add detail mode to show_results()
+    if volunteers:
+        print("Printing name tags...")
 
-Inside the loop, use an if/else on `detail` to pick which version to print.
-format_detail() returns the details as a string, so print what it returns.
-Print a blank line before each park to space them out.
+Nothing prints, because volunteers is empty.
 
-## Pass detail to show_results()
+## Write each match to results.txt
 
-show_results() now takes two arguments. Update the call at the bottom of
-search.py to pass `detail` too.
+Open the file for writing, then loop. Inside the loop, pass each item to the
+function that formats it, save what it returns to a variable, and pass that
+variable to file.write():
+
+    def format_tag(volunteer):
+        return f"HELLO, my name is {volunteer['name']}\n    Job: {volunteer['job']}"
+
+    volunteers = [
+        {"name": "Rosa", "job": "Greeter"},
+        {"name": "Ben", "job": "Ticket table"},
+    ]
+
+    with open("name_tags.txt", "w") as file:
+        for volunteer in volunteers:
+            tag = format_tag(volunteer)
+            file.write(tag)
+            file.write("\n\n")
+
+\n means new line. The second \n in "\n\n" works like a blank print(): it
+puts an empty line between tags. name_tags.txt now holds:
+
+    HELLO, my name is Rosa
+        Job: Greeter
+
+    HELLO, my name is Ben
+        Job: Ticket table
+
+## Print a confirmation message
+
+After the loop, len() counts how many items were written:
+
+    print(f"Wrote {len(volunteers)} name tag(s) to name_tags.txt")
+    # Wrote 2 name tag(s) to name_tags.txt
